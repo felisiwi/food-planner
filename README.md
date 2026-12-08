@@ -49,6 +49,11 @@ gets a warning with the similar-size alternative. Totals are what you'd pay for 
 cheaper" still compares per kg or litre. Picks are saved by product name in the synced `picks` doc.
 Tests for the size parser and picker: `cd app && npm test`.
 
+**Cook tab.** One job at a time with a "meanwhile" list of running timers. Ticking a step records the time, so the
+later steps move with you; you can add or take off minutes, skip steps, add your own jobs and leave notes. Saved
+cooks feed the next one. Alarms ring only while the app is open with the screen on. Recipes are in
+`lib/recipes.mjs`, the clock in `lib/cook.mjs`.
+
 When opened in Claude, the page asks Claude for ingredients and keeps your plan, pantry,
 ticks and added prices in its shared storage, so phone and laptop stay in sync. Ingredients
 with no Morrisons price yet are queued for the laptop to look up.

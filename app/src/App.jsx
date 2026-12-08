@@ -10,6 +10,7 @@ import { Toast } from '@base-ui/react/toast';
 import { NumberField } from '@base-ui/react/number-field';
 import { DATA, morrisonsFor, lidlFor, aldiFor, aldiNoPrice, gbp, perUnit, unitText, orderOptions, choosePack, sizeText, needAmount, probablyHave, shareFor, usedCost, dishesFor, withCount } from './data.js';
 import { useCapability, useDoc, ingredientsFor, sampleErrorText } from './claude.js';
+import Cook from './Cook.jsx';
 import { EMPTY_MAP, resolvePlace, placeText, zoneHeading, learnOrder, groupByZone, recordPick, makeTag, customId, CUSTOM_PREFIX } from '../../lib/storemap.mjs';
 
 const isWeb = () => !!window.__FP_WEB__;
@@ -79,7 +80,8 @@ function Planner({ db, sample }) {
   const [qty, setQty] = useDoc(db || null, 'qty', {});
   const [shopsOn, setShopsOn] = useDoc(db || null, 'shops', STORES.map((s) => s.id));
   const active = STORES.filter((s) => shopsOn.includes(s.id));
-  const [tab, setTab] = useState('plan');
+  // Mid-cook, a reload goes straight back to the timers.
+  const [tab, setTab] = useState(() => { try { return JSON.parse(localStorage.getItem('fp-cook'))?.recipe ? 'cook' : 'plan'; } catch { return 'plan'; } });
   const [split, setSplit] = useState(true);
   // Old saves stored a position in a list whose order depended on this (now removed) switch.
   const legacyUnit = useMemo(() => { try { return localStorage.getItem('fp-byunit') === '1'; } catch { return false; } }, []);
@@ -223,6 +225,8 @@ function Planner({ db, sample }) {
       <header className="head">
         <div className="head-inner">
           <h1>Food Planner</h1>
+          {/* The shopping totals are noise while you're cooking. */}
+          {tab !== 'cook' && <>
           <p className="meta">
             {needed.length} to buy{items.length > needed.length ? ` · ${items.length - needed.length} already at home` : ''} · prices from{' '}
             {new Date(DATA.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
@@ -247,6 +251,7 @@ function Planner({ db, sample }) {
               ))}
             </p>
           )}
+          </>}
         </div>
       </header>
 
@@ -255,6 +260,7 @@ function Planner({ db, sample }) {
           <Tabs.Tab className="tab" value="plan">Plan</Tabs.Tab>
           <Tabs.Tab className="tab" value="shop">Shop</Tabs.Tab>
           <Tabs.Tab className="tab" value="compare">Compare</Tabs.Tab>
+          <Tabs.Tab className="tab" value="cook">Cook</Tabs.Tab>
           <Tabs.Indicator className="tab-ind" />
         </Tabs.List>
 
@@ -311,6 +317,11 @@ function Planner({ db, sample }) {
             />
           ))}
           <p className="note">Cheaper is judged per kg or litre when every shop shows it, otherwise per pack, so check sizes then. Totals are what you'd pay for the packs shown.</p>
+        </Tabs.Panel>
+
+        {/* keepMounted: timers must still ring while you look at another tab. */}
+        <Tabs.Panel value="cook" className="panel" keepMounted>
+          <Cook db={db || null} />
         </Tabs.Panel>
       </Tabs.Root>
     </>
