@@ -222,11 +222,10 @@ function Planner({ db, sample }) {
 
   return (
     <>
-      <header className="head">
+      {/* No header while cooking: the step is the heading. */}
+      {tab !== 'cook' && <header className="head">
         <div className="head-inner">
           <h1>Food Planner</h1>
-          {/* The shopping totals are noise while you're cooking. */}
-          {tab !== 'cook' && <>
           <p className="meta">
             {needed.length} to buy{items.length > needed.length ? ` · ${items.length - needed.length} already at home` : ''} · prices from{' '}
             {new Date(DATA.updatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
@@ -251,9 +250,8 @@ function Planner({ db, sample }) {
               ))}
             </p>
           )}
-          </>}
         </div>
-      </header>
+      </header>}
 
       <Tabs.Root value={tab} onValueChange={setTab}>
         <Tabs.List className="tabs">

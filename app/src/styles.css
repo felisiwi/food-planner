@@ -1,24 +1,27 @@
-/* Layout: one phone-width column; a dark header with both shops' totals,
-   sticky tabs, then cards. Morrisons green and Lidl blue mark the two shops. */
+/* The "Cookbook" look (see DESIGN.md): warm paper, tomato red, serif headings,
+   ruled lines instead of boxes, tabs at the bottom within thumb reach. */
 :root {
-  --bg: #f5f3ee; --card: #ffffff; --ink: #1c1e1b; --muted: #676b64; --line: #e3e0d7;
-  --head: #1d2a24; --head-ink: #f3f1ea; --head-dim: rgba(255, 255, 255, 0.08); --head-good: #8fe0b7;
-  --good: #0f7a4f; --good-bg: #e2f2e9; --warn: #8a5a00; --warn-bg: #fff1cf; --warn-line: #d9a21b; --offer: #b5121b;
-  --morrisons: #00563f; --morrisons-bg: #e2f1ea; --lidl: #0050aa; --lidl-bg: #e5eefa; --aldi: #b4430b; --aldi-bg: #fdeee3;
-  --font: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --bg: #f7efe2; --card: #fdf8ef; --ink: #2a1a12; --muted: #7d6252; --line: rgba(42, 26, 18, 0.15);
+  --acc: #b8321a; --acc-ink: #fff8ee;
+  --good: #3d6b2f; --good-bg: #e6ebd4; --warn: #85550a; --warn-bg: #fae8be; --warn-line: #d9a21b; --offer: #b8321a;
+  --morrisons: #00563f; --morrisons-bg: #e2ecdd; --lidl: #0050aa; --lidl-bg: #e3e8ee; --aldi: #a63d09; --aldi-bg: #f9e4d3;
+  --display: "Fraunces", Georgia, serif;
+  --font: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --radius: 14px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111311; --card: #1b1e1b; --ink: #ecebe6; --muted: #9a9e95; --line: #2c302a;
-    --head: #0b0f0d; --good: #48c58f; --good-bg: #163326; --warn: #e0b04f; --warn-bg: #3a2c0b; --warn-line: #a47a1a; --offer: #ff6b6b;
-    --morrisons: #3fae84; --morrisons-bg: #13281f; --lidl: #5b9bff; --lidl-bg: #15233a; --aldi: #f59a5b; --aldi-bg: #33200f; color-scheme: dark;
+    --bg: #1c130e; --card: #271b14; --ink: #f5eadb; --muted: #b8a08d; --line: rgba(245, 234, 219, 0.16);
+    --acc: #ff7d5f; --acc-ink: #1c130e;
+    --good: #a3c877; --good-bg: #2b321b; --warn: #e9bb5c; --warn-bg: #3b2b0b; --warn-line: #a47a1a; --offer: #ff7d5f;
+    --morrisons: #55bd94; --morrisons-bg: #1c2b1f; --lidl: #7aadff; --lidl-bg: #1d2433; --aldi: #f59a5b; --aldi-bg: #38220f; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111311; --card: #1b1e1b; --ink: #ecebe6; --muted: #9a9e95; --line: #2c302a;
-  --head: #0b0f0d; --good: #48c58f; --good-bg: #163326; --warn: #e0b04f; --warn-bg: #3a2c0b; --warn-line: #a47a1a; --offer: #ff6b6b;
-  --morrisons: #3fae84; --morrisons-bg: #13281f; --lidl: #5b9bff; --lidl-bg: #15233a; --aldi: #f59a5b; --aldi-bg: #33200f; color-scheme: dark;
+  --bg: #1c130e; --card: #271b14; --ink: #f5eadb; --muted: #b8a08d; --line: rgba(245, 234, 219, 0.16);
+  --acc: #ff7d5f; --acc-ink: #1c130e;
+  --good: #a3c877; --good-bg: #2b321b; --warn: #e9bb5c; --warn-bg: #3b2b0b; --warn-line: #a47a1a; --offer: #ff7d5f;
+  --morrisons: #55bd94; --morrisons-bg: #1c2b1f; --lidl: #7aadff; --lidl-bg: #1d2433; --aldi: #f59a5b; --aldi-bg: #38220f; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 var(--font); }
@@ -296,3 +299,64 @@ button { font: inherit; color: inherit; }
 .step-note { flex-basis: 100%; font-size: 14px; padding: 6px 10px; }
 .cook input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--good); }
 .add-row .add-min { width: 72px; flex: none; }
+
+/* ---- Cookbook ---- */
+body::before { background: var(--bg); }
+:focus-visible { outline-color: var(--acc); }
+h1, h2, h3, .head h1, .sheet-t, .dialog-t, .basket-t, .dish-name, .cmp-t, .shop-h > :first-child { font-family: var(--display); letter-spacing: -0.015em; }
+.head { background: var(--bg); color: var(--ink); padding-top: env(safe-area-inset-top, 0px); }
+.head-inner { padding-block: 22px 4px; }
+.head h1 { font-size: 34px; font-weight: 600; line-height: 1.05; }
+.meta { color: var(--muted); opacity: 1; font-size: 13px; margin-top: 6px; }
+.totals { gap: 14px; margin-top: 16px; }
+.tot { background: none; border-radius: 0; border-top: 2px solid var(--ink); padding: 8px 0 0; }
+.tot.morrisons, .tot.lidl, .tot.aldi { border-color: var(--ink); }
+.tot-s { opacity: 1; font-weight: 600; } .tot.morrisons .tot-s { color: var(--morrisons); } .tot.lidl .tot-s { color: var(--lidl); } .tot.aldi .tot-s { color: var(--aldi); }
+.totals .tot-n { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 7vw, 32px); }
+.tot-c { color: var(--muted); opacity: 1; }
+.verdict { color: var(--muted); } .verdict b { color: var(--good); } .verdict b.dearer { color: var(--warn); }
+
+.tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; justify-content: space-around; border-bottom: 0; border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tab { min-height: 56px; }
+.tab[data-active] { color: var(--acc); font-weight: 700; }
+.tab-ind { top: -1px; bottom: auto; border-radius: 0 0 3px 3px; background: var(--acc); }
+.panel { padding-block: max(18px, env(safe-area-inset-top, 0px)) calc(96px + env(safe-area-inset-bottom, 0px)); }
+.toasts { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+.label { font-family: var(--display); font-size: 22px; font-weight: 600; }
+.btn { border-radius: 999px; background: transparent; border-color: var(--ink); padding: 10px 18px; font-weight: 600; }
+.btn.primary { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); font-weight: 700; }
+.link { color: var(--acc); }
+.h2, .h3 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--acc); }
+.h2-n { font-family: var(--font); font-style: normal; font-size: 13px; color: var(--muted); }
+
+.ing, .dish, .cmp, .basket, .item { background: none; border-radius: 0; border: 0; border-top: 1px solid var(--line); }
+.ing { border-bottom: 1px solid var(--line); }
+.ing-row { padding: 12px 0; }
+.dish { padding: 14px 0; border-block: 2px solid var(--ink); }
+.dish-pp b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--acc); }
+.item { padding: 16px 0; margin: 0; }
+.shop-h, .shop-h.morrisons, .shop-h.lidl, .shop-h.aldi { background: none; border-radius: 0; padding: 0 0 8px; margin: 0; font-size: 22px; border-bottom: 2px solid currentColor; }
+.item-name { font-size: 16px; }
+.item-foot .item-price { font-family: var(--display); font-weight: 400; font-size: 21px; }
+.cmp { padding: 14px 0; margin: 0; }
+.cmp-t { font-size: 19px; }
+.side { border-radius: 10px; }
+.basket { padding: 0 0 12px; border-top: 0; border-bottom: 2px solid var(--ink); }
+
+/* Cook tab */
+.cook-meta { font-size: 13px; } .cook-meta b { font-weight: 600; }
+.now, .tm { background: none; border: 0; border-radius: 0; padding: 0; }
+.now-k { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 20px; text-transform: none; letter-spacing: 0; color: var(--acc); }
+.now-t { font-size: 40px; font-weight: 600; line-height: 1.04; margin: 2px 0 18px; }
+.now-jobs { list-style: none; padding: 0; gap: 0; }
+.now-jobs li { padding: 13px 0; border-top: 1px solid var(--line); }
+.now .btn.primary { min-height: 56px; font-size: 18px; }
+.tm { padding: 14px 0; border-top: 2px solid var(--ink); margin: 0; }
+.tm:last-of-type { border-bottom: 2px solid var(--ink); }
+.tm-n { font-family: var(--display); font-weight: 400; font-size: 40px; }
+.cook .h3 { margin-top: 26px; }
+/* A long name gets the full line; the saving drops underneath. */
+.cmp-top { flex-wrap: wrap; }
+.cmp-t { flex: 1 1 220px; }
