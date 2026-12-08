@@ -202,9 +202,8 @@ export default function Cook({ db }) {
 
 function Start({ log, learned, alarm, onStart }) {
   const recipe = RECIPES[0];
-  const [choice, setChoice] = useState(recipe.choice.options[0]);
   const [got, setGot] = useState({});
-  const options = { [recipe.choice.key]: choice };
+  const options = {};
   const planned = schedule(stepsFor(recipe, newSession(recipe.id, options, 0), learned.extra), { done: {} }, 0);
   const mins = Math.round(Math.max(...planned.map((s) => s.endAt)) / MIN);
   const cooks = log.filter((r) => r.recipe === recipe.id);
@@ -214,12 +213,6 @@ function Start({ log, learned, alarm, onStart }) {
         <h2 className="now-t">{recipe.name}</h2>
         <p className="item-sub">{recipe.portions} portions · about {Math.floor(mins / 60)} hr {mins % 60} min</p>
         <p>{recipe.result}</p>
-        <span className="field-l">{recipe.choice.label}</span>
-        <div className="seg" role="group" aria-label={recipe.choice.label}>
-          {recipe.choice.options.map((o) => (
-            <button key={o} className="seg-b" data-pressed={o === choice ? '' : undefined} aria-pressed={o === choice} onClick={() => setChoice(o)}>{o}</button>
-          ))}
-        </div>
       </section>
 
       {learned.notes.overall && <p className="now-last">From last time: {learned.notes.overall}</p>}

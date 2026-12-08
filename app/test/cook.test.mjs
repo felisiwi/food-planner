@@ -10,30 +10,23 @@ const plan = (s, now, learned) => schedule(stepsFor(toad, s, learned), s, now);
 const at = (p, id) => p.find((x) => x.id === id);
 
 test('every step waits only on steps listed before it', () => {
-  for (const tins of toad.choice.options) {
-    const seen = new Set();
-    for (const s of toad.steps({ tins })) {
-      for (const id of s.after || []) assert.ok(seen.has(id), `${s.id} waits on ${id}`);
-      assert.ok(!seen.has(s.id), `duplicate ${s.id}`);
-      seen.add(s.id);
-    }
+  const seen = new Set();
+  for (const s of toad.steps()) {
+    for (const id of s.after || []) assert.ok(seen.has(id), `${s.id} waits on ${id}`);
+    assert.ok(!seen.has(s.id), `duplicate ${s.id}`);
+    seen.add(s.id);
   }
 });
 
-test('two tins finish sooner than one', () => {
-  const end = (tins) => view(plan(newSession('toad', { tins }, T), T), null, T).finishAt;
-  assert.ok(end(2) < end(1) - 30 * MIN);
-});
-
 test('running late moves the later steps', () => {
-  const s = newSession('toad', { tins: 1 }, T);
+  const s = newSession('toad', {}, T);
   const before = at(plan(s, T), 'batter1').startAt;
   const late = at(plan(s, T + 7 * MIN), 'batter1').startAt;
   assert.equal(late - before, 7 * MIN);
 });
 
 test('ticking a step starts its timer from the real time', () => {
-  const s = newSession('toad', { tins: 1 }, T);
+  const s = newSession('toad', {}, T);
   s.done = { oven: T, batter: T, chop: T, saus1: T + 20 * MIN };
   const now = T + 21 * MIN;
   const p = plan(s, now);
@@ -45,7 +38,7 @@ test('ticking a step starts its timer from the real time', () => {
 });
 
 test('changing a timer, skipping and adding a job', () => {
-  const s = newSession('toad', { tins: 1 }, T);
+  const s = newSession('toad', {}, T);
   s.extra = { saus1: 5 };
   s.skipped = { onions: true };
   s.added = [{ id: 'x1', before: 'saus1', title: 'Fry the mince', hands: 2, timer: 8 }];
@@ -57,15 +50,15 @@ test('changing a timer, skipping and adding a job', () => {
 });
 
 test('the next cook remembers timer changes and notes', () => {
-  const s = newSession('toad', { tins: 1 }, T);
+  const s = newSession('toad', {}, T);
   s.extra = { batter1: 4 };
   s.notes = { batter1: 'needed longer' };
   s.added = [{ id: 'x1', title: 'Fry the mince' }];
   const learned = learnedFrom([record(s, T)], 'toad');
-  const next = newSession('toad', { tins: 1 }, T);
-  assert.equal(at(plan(next, T, learned.extra), 'batter1').timer, 32);
+  const next = newSession('toad', {}, T);
+  assert.equal(at(plan(next, T, learned.extra), 'batter1').timer, 34);
   assert.equal(learned.notes.batter1, 'needed longer');
   assert.deepEqual(learned.added, ['Fry the mince']);
   next.extra = { batter1: 0 };
-  assert.equal(at(plan(next, T, learned.extra), 'batter1').timer, 28, 'this cook can set it back');
+  assert.equal(at(plan(next, T, learned.extra), 'batter1').timer, 30, 'this cook can set it back');
 });
